@@ -10,7 +10,6 @@ import {
   FaArrowLeft,
   FaEdit,
   FaBoxOpen,
-  FaCreditCard,
 } from "react-icons/fa";
 
 const plans = [

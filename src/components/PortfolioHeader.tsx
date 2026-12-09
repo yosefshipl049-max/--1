@@ -1,5 +1,5 @@
 
-import { FaArrowLeft, FaBriefcase } from "react-icons/fa";
+import {FaBriefcase } from "react-icons/fa";
 
 type PortfolioHeaderProps = {
   activeCategory: string;

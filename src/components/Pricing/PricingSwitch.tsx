@@ -1,5 +1,5 @@
 
-import { FaGlobe, FaStore, FaArrowLeft } from "react-icons/fa";
+import {FaStore, FaArrowLeft } from "react-icons/fa";
 
 export default function PricingSwitch() {
   return (
