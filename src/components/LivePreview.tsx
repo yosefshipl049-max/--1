@@ -91,7 +91,7 @@ export default function LivePreview() {
               data-aos-delay="350"
               className="flex flex-wrap items-center justify-center gap-2 rounded-xl bg-white p-2"
             >
-              {devices.map((item, index) => (
+              {devices.map((item) => (
                 <button
                   key={item.id}
                   type="button"
