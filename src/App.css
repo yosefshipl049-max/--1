@@ -2,17 +2,25 @@
 @import "tailwindcss";
 @import "@fontsource/tajawal/400.css";
 @import "@fontsource/tajawal/500.css";
-@import "@fontsource/tajawal/600.css";
 @import "@fontsource/tajawal/700.css";
 
 @theme {
-  --color-primary: #123C35;
-  --color-primary-light: #197A68;
-  --color-accent: #D6B77A;
-  --color-cream: #F5F0E6;
-  --color-dark: #202522;
+  /* Brand Colors */
+  --color-primary: #4C107A;
+  --color-primary-light: #702BA3;
+  --color-primary-dark: #350B57;
+
+  /* Secondary Colors */
+  --color-lavender: #F5EEFA;
+  --color-soft-green: #DCFCE7;
+  --color-soft-cream: #FAF2DC;
+
+  /* Neutral Colors */
+  --color-dark: #21182A;
+  --color-text: #51435B;
   --color-white: #FFFFFF;
 
+  /* Typography */
   --font-tajawal: "Tajawal", sans-serif;
 }
 
@@ -24,7 +32,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-tajawal);
-  background-color: var(--color-cream);
+  background-color: var(--color-lavender);
   color: var(--color-dark);
   -webkit-font-smoothing: antialiased;
 }
@@ -43,6 +51,10 @@ img {
   display: block;
 }
 
+button {
+  font-family: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -56,3 +68,4 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+

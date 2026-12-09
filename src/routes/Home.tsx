@@ -1,38 +1,24 @@
 
-import Header from "../common/Header";
-import Types from "../components/Types";
-import Deal from "../sections/Deal";
-import Fastfood from "../sections/Fastfood";
-import Healthy from "../sections/Healthy";
-import HealthyProduct from "../sections/HealthyProduct";
-import ProductShowcase from "../sections/ProductShowcase";
-import Support from "../sections/Support";
+import Hero from "../components/Hero";
+import Statistics from "../components/Statistics";
+import LivePreview from "../components/LivePreview";
+import Portfolio from "../components/Portfolio";
+import Features from "../components/Features/Features";
+import Pricing from "../components/Pricing/Pricing";
+import StorePricing from "../components/StorePricing";
+import LeadForm from "../components/LeadForm";
 
 export default function Home() {
   return (
     <>
-      <Header />
-      <div data-aos="fade-up">
-        <Types />
-      </div>
-      <div data-aos="fade-up">
-        <Deal />
-      </div>
-      <div data-aos="fade-up">
-        <Healthy />
-      </div>
-      <div data-aos="fade-up">
-        <HealthyProduct />
-      </div>
-      <div data-aos="fade-up">
-        <Fastfood />
-      </div>
-      <div data-aos="fade-up">
-        <Support />
-      </div>
-      <div data-aos="fade-up">
-        <ProductShowcase />
-      </div>
+      <Hero />
+      <Statistics />
+      <LivePreview />
+      <Portfolio />
+      <Features />
+      <Pricing />
+      <StorePricing />
+      <LeadForm />
     </>
   );
 }
