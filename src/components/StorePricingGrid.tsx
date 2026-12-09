@@ -1,4 +1,3 @@
-
 import {
   FaCheckCircle,
   FaClock,
@@ -107,6 +106,8 @@ export default function StorePricingGrid() {
         return (
           <article
             key={plan.id}
+            data-aos="fade-up"
+            data-aos-delay={index * 150}
             className={`relative flex flex-col overflow-hidden rounded-3xl border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7 ${
               plan.featured
                 ? "border-[#4C107A] shadow-lg shadow-[#4C107A]/10"
@@ -118,27 +119,51 @@ export default function StorePricingGrid() {
             }`}
           >
             {plan.featured && (
-              <div className="absolute left-0 top-0 rounded-br-2xl bg-[#4C107A] px-4 py-2 text-xs font-bold text-white">
+              <div
+                data-aos="fade-down"
+                data-aos-delay="100"
+                className="absolute left-0 top-0 rounded-br-2xl bg-[#4C107A] px-4 py-2 text-xs font-bold text-white"
+              >
                 الخيار المميز
               </div>
             )}
 
-            <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F5EEFA] text-xl text-[#4C107A]">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="150"
+              className="mb-5 flex items-center gap-3"
+            >
+              <div
+                data-aos="zoom-in"
+                data-aos-delay="200"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F5EEFA] text-xl text-[#4C107A]"
+              >
                 <Icon />
               </div>
 
               <div>
-                <h3 className="text-lg font-black text-[#21132B]">
+                <h3
+                  data-aos="fade-up"
+                  data-aos-delay="200"
+                  className="text-lg font-black text-[#21132B]"
+                >
                   {plan.name}
                 </h3>
-                <p className="mt-1 text-xs leading-6 text-gray-500">
+                <p
+                  data-aos="fade-up"
+                  data-aos-delay="250"
+                  className="mt-1 text-xs leading-6 text-gray-500"
+                >
                   {plan.audience}
                 </p>
               </div>
             </div>
 
-            <div className="mb-5 rounded-2xl bg-[#FAF8FC] p-4">
+            <div
+              data-aos="zoom-in"
+              data-aos-delay="200"
+              className="mb-5 rounded-2xl bg-[#FAF8FC] p-4"
+            >
               <p className="mb-2 text-sm font-bold text-[#4C107A]">
                 {plan.label}
               </p>
@@ -157,11 +182,19 @@ export default function StorePricingGrid() {
               </p>
             </div>
 
-            <p className="mb-5 text-sm leading-8 text-gray-600">
+            <p
+              data-aos="fade-up"
+              data-aos-delay="250"
+              className="mb-5 text-sm leading-8 text-gray-600"
+            >
               {plan.description}
             </p>
 
-            <div className="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-gray-100 p-4">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="300"
+              className="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-gray-100 p-4"
+            >
               <div className="flex items-center gap-2 text-sm font-bold text-[#21132B]">
                 <FaClock className="shrink-0 text-[#4C107A]" />
                 {plan.duration}
@@ -174,15 +207,21 @@ export default function StorePricingGrid() {
             </div>
 
             <div className="mb-5">
-              <h4 className="mb-4 flex items-center gap-2 font-black text-[#21132B]">
+              <h4
+                data-aos="fade-up"
+                data-aos-delay="300"
+                className="mb-4 flex items-center gap-2 font-black text-[#21132B]"
+              >
                 <FaShoppingBag className="text-[#4C107A]" />
                 محتويات ومميزات الباقة:
               </h4>
 
               <ul className="space-y-3">
-                {plan.features.map((feature) => (
+                {plan.features.map((feature, featureIndex) => (
                   <li
                     key={feature}
+                    data-aos="fade-up"
+                    data-aos-delay={Math.min(featureIndex * 50, 250)}
                     className="flex items-start gap-2 text-sm leading-7 text-gray-600"
                   >
                     <FaCheckCircle className="mt-1 shrink-0 text-[#82B440]" />
@@ -192,7 +231,11 @@ export default function StorePricingGrid() {
               </ul>
             </div>
 
-            <div className="mb-6 mt-auto space-y-3 rounded-2xl bg-[#F5EEFA]/70 p-4">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="300"
+              className="mb-6 mt-auto space-y-3 rounded-2xl bg-[#F5EEFA]/70 p-4"
+            >
               <p className="flex items-center gap-2 text-xs font-bold text-[#4C107A]">
                 <FaEdit className="shrink-0" />
                 {plan.revisions}
@@ -205,6 +248,8 @@ export default function StorePricingGrid() {
             </div>
 
             <a
+              data-aos="zoom-in"
+              data-aos-delay="350"
               href="#lead-form"
               className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-4 text-sm font-extrabold transition-colors ${
                 plan.featured

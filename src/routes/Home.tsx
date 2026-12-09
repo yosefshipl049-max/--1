@@ -11,14 +11,37 @@ import LeadForm from "../components/LeadForm";
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Statistics />
-      <LivePreview />
-      <Portfolio />
-      <Features />
-      <Pricing />
-      <StorePricing />
-      <LeadForm />
+      <div data-aos="fade-down">
+        <Hero />
+      </div>
+
+      <div data-aos="fade-up">
+        <Statistics />
+      </div>
+
+      <div data-aos="fade-down">
+        <LivePreview />
+      </div>
+
+      <div data-aos="fade-up">
+        <Portfolio />
+      </div>
+
+      <div data-aos="fade-down">
+        <Features />
+      </div>
+
+      <div data-aos="fade-up">
+        <Pricing />
+      </div>
+
+      <div data-aos="fade-down">
+        <StorePricing />
+      </div>
+
+      <div data-aos="fade-up">
+        <LeadForm />
+      </div>
     </>
   );
 }

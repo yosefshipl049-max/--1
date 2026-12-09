@@ -26,26 +26,42 @@ export default function Hero() {
 
         {/* Content */}
         <div className="relative z-10">
-          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#4C107A]/10 bg-white px-5 py-3">
+          <div
+            data-aos="fade-up"
+            data-aos-delay="100"
+            className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#4C107A]/10 bg-white px-5 py-3"
+          >
             <span className="h-2 w-2 rounded-full bg-[#82B440]" />
             <span className="text-sm font-bold text-[#4C107A]">
               مؤسسة رواد الرقمية للدعاية والإعلان
             </span>
           </div>
 
-          <h1 className="max-w-[650px] text-4xl font-black leading-[1.5] tracking-tight text-[#21132B] sm:text-5xl lg:text-[58px]">
+          <h1
+            data-aos="fade-up"
+            data-aos-delay="200"
+            className="max-w-[650px] text-4xl font-black leading-[1.5] tracking-tight text-[#21132B] sm:text-5xl lg:text-[58px]"
+          >
             نبني لمشروعك
             <span className="text-[#4C107A]"> حضورًا رقميًا </span>
             يليق بطموحك
           </h1>
 
-          <p className="mt-6 max-w-[590px] text-base leading-9 text-[#65596D] md:text-lg">
+          <p
+            data-aos="fade-up"
+            data-aos-delay="300"
+            className="mt-6 max-w-[590px] text-base leading-9 text-[#65596D] md:text-lg"
+          >
             نصمم المواقع والمتاجر الإلكترونية باحترافية تساعدك على الوصول
             لعملائك وتنمية أعمالك في المملكة العربية السعودية، بحلول رقمية
             متكاملة تبدأ من 399 ريال سعودي.
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div
+            data-aos="fade-up"
+            data-aos-delay="400"
+            className="mt-9 flex flex-wrap gap-4"
+          >
             <a
               href="#lead-form"
               className="inline-flex items-center gap-3 rounded-xl bg-[#4C107A] px-7 py-4 text-sm font-bold text-white shadow-xl shadow-[#4C107A]/20 transition duration-300 hover:-translate-y-1 hover:bg-[#350B57]"
@@ -62,7 +78,11 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="mt-10 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+          <div
+            data-aos="fade-up"
+            data-aos-delay="500"
+            className="mt-10 grid gap-x-6 gap-y-4 sm:grid-cols-2"
+          >
             {features.map((feature) => (
               <div key={feature} className="flex items-center gap-3">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#DCFCE7] text-[#39834D]">
@@ -77,7 +97,11 @@ export default function Hero() {
         </div>
 
         {/* Visual */}
-        <div className="relative mx-auto w-full max-w-[540px]">
+        <div
+          data-aos="zoom-in"
+          data-aos-delay="200"
+          className="relative mx-auto w-full max-w-[540px]"
+        >
           <div className="absolute inset-8 rounded-full bg-[#4C107A]/15 blur-[90px]" />
 
           <div className="relative rounded-[30px] border border-white bg-white p-5 shadow-2xl shadow-[#4C107A]/10 sm:p-7">

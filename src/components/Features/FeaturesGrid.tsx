@@ -81,6 +81,8 @@ export default function FeaturesGrid() {
         return (
           <article
             key={feature.id}
+            data-aos="fade-up"
+            data-aos-delay={(index % 3) * 120}
             className="group relative overflow-hidden rounded-2xl border border-[#4C107A]/10 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-[#4C107A]/30 hover:shadow-[0_20px_50px_rgba(76,16,122,0.10)]"
           >
             <span className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-[#F5EEFA] opacity-0 transition-all duration-500 group-hover:scale-150 group-hover:opacity-60" />
@@ -88,6 +90,8 @@ export default function FeaturesGrid() {
             <div className="relative z-10">
               <div className="mb-7 flex items-center justify-between">
                 <div
+                  data-aos="zoom-in"
+                  data-aos-delay="100"
                   className="flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110"
                   style={{ backgroundColor: feature.background }}
                 >
@@ -97,12 +101,18 @@ export default function FeaturesGrid() {
                   />
                 </div>
 
-                <span className="text-4xl font-black text-[#4C107A]/10">
+                <span
+                  data-aos="fade-up"
+                  data-aos-delay="150"
+                  className="text-4xl font-black text-[#4C107A]/10"
+                >
                   0{index + 1}
                 </span>
               </div>
 
               <span
+                data-aos="fade-up"
+                data-aos-delay="200"
                 className="mb-4 inline-block rounded-full px-3 py-1.5 text-xs font-bold"
                 style={{
                   backgroundColor: feature.background,
@@ -112,15 +122,27 @@ export default function FeaturesGrid() {
                 {feature.label}
               </span>
 
-              <h3 className="mb-4 text-xl font-extrabold leading-8 text-[#21132B] transition-colors duration-300 group-hover:text-[#4C107A]">
+              <h3
+                data-aos="fade-up"
+                data-aos-delay="250"
+                className="mb-4 text-xl font-extrabold leading-8 text-[#21132B] transition-colors duration-300 group-hover:text-[#4C107A]"
+              >
                 {feature.title}
               </h3>
 
-              <p className="text-sm leading-8 text-gray-500">
+              <p
+                data-aos="fade-up"
+                data-aos-delay="300"
+                className="text-sm leading-8 text-gray-500"
+              >
                 {feature.description}
               </p>
 
-              <div className="mt-6 flex items-center gap-2 text-sm font-bold text-[#4C107A]">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="350"
+                className="mt-6 flex items-center gap-2 text-sm font-bold text-[#4C107A]"
+              >
                 <span>ميزة ضمن باقاتنا</span>
                 <FaArrowLeft className="transition-transform duration-300 group-hover:-translate-x-2" />
               </div>

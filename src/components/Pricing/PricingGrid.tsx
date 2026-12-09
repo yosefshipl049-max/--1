@@ -93,6 +93,8 @@ export default function PricingGrid() {
       {plans.map((plan, index) => (
         <article
           key={plan.id}
+          data-aos="fade-up"
+          data-aos-delay={index * 150}
           className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(76,16,122,0.12)] ${
             plan.recommended
               ? "border-2 border-[#4C107A] shadow-[0_12px_40px_rgba(76,16,122,0.10)]"
@@ -104,7 +106,11 @@ export default function PricingGrid() {
           }`}
         >
           {plan.recommended && (
-            <div className="flex items-center justify-center gap-2 bg-[#4C107A] px-4 py-3 text-sm font-bold text-white">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className="flex items-center justify-center gap-2 bg-[#4C107A] px-4 py-3 text-sm font-bold text-white"
+            >
               <FaStar className="text-[#E9C46A]" />
               الخيار المرشح للمؤسسات
             </div>
@@ -113,17 +119,29 @@ export default function PricingGrid() {
           <div className="flex flex-1 flex-col p-6 sm:p-7">
             {/* Plan title */}
             <div className="mb-5">
-              <h3 className="text-2xl font-black text-[#21132B]">
+              <h3
+                data-aos="fade-up"
+                data-aos-delay="100"
+                className="text-2xl font-black text-[#21132B]"
+              >
                 {plan.name}
               </h3>
 
-              <p className="mt-3 min-h-[48px] text-sm leading-7 text-gray-500">
+              <p
+                data-aos="fade-up"
+                data-aos-delay="150"
+                className="mt-3 min-h-[48px] text-sm leading-7 text-gray-500"
+              >
                 {plan.audience}
               </p>
             </div>
 
             {/* Price */}
-            <div className="mb-5 rounded-2xl bg-[#F5EEFA] p-5">
+            <div
+              data-aos="zoom-in"
+              data-aos-delay="200"
+              className="mb-5 rounded-2xl bg-[#F5EEFA] p-5"
+            >
               <div className="flex flex-wrap items-end gap-3">
                 <div className="flex items-baseline gap-1">
                   <span className="text-4xl font-black text-[#4C107A] sm:text-5xl">
@@ -145,13 +163,21 @@ export default function PricingGrid() {
             </div>
 
             {/* Description */}
-            <p className="mb-6 text-sm leading-8 text-gray-600">
+            <p
+              data-aos="fade-up"
+              data-aos-delay="250"
+              className="mb-6 text-sm leading-8 text-gray-600"
+            >
               {plan.description}
             </p>
 
             {/* Duration and pages */}
             <div className="mb-6 grid grid-cols-1 gap-3">
-              <div className="flex items-center gap-3 rounded-xl border border-[#4C107A]/10 p-3">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="300"
+                className="flex items-center gap-3 rounded-xl border border-[#4C107A]/10 p-3"
+              >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F5EEFA] text-[#4C107A]">
                   <FaClock />
                 </div>
@@ -166,7 +192,11 @@ export default function PricingGrid() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#4C107A]/10 p-3">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="350"
+                className="flex items-center gap-3 rounded-xl border border-[#4C107A]/10 p-3"
+              >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F5EEFA] text-[#4C107A]">
                   <FaFileAlt />
                 </div>
@@ -184,7 +214,11 @@ export default function PricingGrid() {
 
             {/* Features */}
             <div className="mb-6">
-              <h4 className="mb-5 flex items-center gap-2 text-base font-extrabold text-[#21132B]">
+              <h4
+                data-aos="fade-up"
+                data-aos-delay="400"
+                className="mb-5 flex items-center gap-2 text-base font-extrabold text-[#21132B]"
+              >
                 <FaCheckCircle className="text-[#82B440]" />
                 محتويات الباقة
               </h4>
@@ -193,6 +227,8 @@ export default function PricingGrid() {
                 {plan.features.map((feature, featureIndex) => (
                   <li
                     key={featureIndex}
+                    data-aos="fade-up"
+                    data-aos-delay={Math.min(featureIndex * 50, 250)}
                     className="flex items-start gap-3 text-sm leading-7 text-gray-600"
                   >
                     <FaCheckCircle className="mt-1.5 shrink-0 text-[#82B440]" />
@@ -204,12 +240,20 @@ export default function PricingGrid() {
 
             {/* Revisions and support */}
             <div className="mt-auto space-y-3 border-t border-[#4C107A]/10 pt-5">
-              <div className="flex items-start gap-3 text-sm text-gray-600">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="150"
+                className="flex items-start gap-3 text-sm text-gray-600"
+              >
                 <FaPalette className="mt-1 shrink-0 text-[#4C107A]" />
                 <span>{plan.revisions}</span>
               </div>
 
-              <div className="flex items-start gap-3 text-sm text-gray-600">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="200"
+                className="flex items-start gap-3 text-sm text-gray-600"
+              >
                 <FaHeadset className="mt-1 shrink-0 text-[#4C107A]" />
                 <span>{plan.support}</span>
               </div>
@@ -217,6 +261,8 @@ export default function PricingGrid() {
 
             {/* Booking button */}
             <a
+              data-aos="zoom-in"
+              data-aos-delay="250"
               href="#lead-form"
               className={`group/button mt-7 flex w-full items-center justify-center gap-3 rounded-xl px-5 py-4 text-sm font-extrabold transition-all duration-300 ${
                 plan.recommended

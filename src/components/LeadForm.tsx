@@ -200,12 +200,12 @@ export default function LeadForm() {
       }
 
       // ثانياً: إرسال تفاصيل الطلب إلى البريد
-const { error: emailError } = await supabase.functions.invoke(
-  "resend-email",
-  {
-    body: leadData,
-  }
-);
+      const { error: emailError } = await supabase.functions.invoke(
+        "resend-email",
+        {
+          body: leadData,
+        }
+      );
 
       // إعادة ضبط النموذج بعد نجاح الحفظ
       reset();
@@ -248,17 +248,28 @@ const { error: emailError } = await supabase.functions.invoke(
   };
 
   return (
-    <section id="lead-form" dir="rtl" className="bg-[#F5EEFA] py-20 sm:py-24">
+    <section
+      id="lead-form"
+      dir="rtl"
+      className="bg-[#F5EEFA] py-20 sm:py-24"
+    >
       <Container maxWidth="lg">
         <Box className="grid items-center gap-12 lg:grid-cols-2">
+
           {/* الجانب التعريفي */}
           <Box>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#4C107A]/10 bg-white px-5 py-3 text-sm font-bold text-[#4C107A]">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#4C107A]/10 bg-white px-5 py-3 text-sm font-bold text-[#4C107A]"
+            >
               <FaCheckCircle className="text-[#82B440]" />
               تنفيذ سريع واستلام خلال أيام عمل
             </div>
 
             <Typography
+              data-aos="fade-up"
+              data-aos-delay="200"
               component="h2"
               className="!text-3xl !font-black !leading-relaxed !text-[#21132B] sm:!text-4xl lg:!text-5xl"
             >
@@ -266,11 +277,19 @@ const { error: emailError } = await supabase.functions.invoke(
               <span className="block !text-[#4C107A]">وابدأ بنجاح</span>
             </Typography>
 
-            <Typography className="!mt-6 !max-w-xl !text-base !leading-9 !text-gray-600">
+            <Typography
+              data-aos="fade-up"
+              data-aos-delay="300"
+              className="!mt-6 !max-w-xl !text-base !leading-9 !text-gray-600"
+            >
               أرسل بياناتك وسيتواصل معك مستشارنا لتأكيد التفاصيل والبدء مباشرة.
             </Typography>
 
-            <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#4C107A]/10 bg-white p-5">
+            <div
+              data-aos="zoom-in"
+              data-aos-delay="400"
+              className="mt-8 flex items-start gap-3 rounded-2xl border border-[#4C107A]/10 bg-white p-5"
+            >
               <FaInfoCircle className="mt-1 shrink-0 text-xl text-[#4C107A]" />
 
               <p className="text-sm leading-8 text-gray-600">
@@ -282,6 +301,8 @@ const { error: emailError } = await supabase.functions.invoke(
 
           {/* النموذج */}
           <Paper
+            data-aos="zoom-in"
+            data-aos-delay="200"
             elevation={0}
             className="!rounded-3xl !border !border-[#4C107A]/10 !bg-white !p-5 sm:!p-8"
           >
@@ -293,234 +314,262 @@ const { error: emailError } = await supabase.functions.invoke(
               noValidate
             >
               <Typography
+                data-aos="fade-up"
+                data-aos-delay="250"
                 component="h3"
                 className="!mb-2 !text-2xl !font-black !text-[#21132B]"
               >
                 بيانات طلبك
               </Typography>
 
-              <Typography className="!mb-7 !text-sm !leading-7 !text-gray-500">
+              <Typography
+                data-aos="fade-up"
+                data-aos-delay="300"
+                className="!mb-7 !text-sm !leading-7 !text-gray-500"
+              >
                 املأ النموذج وسنتواصل معك لمناقشة مشروعك.
               </Typography>
 
               <div className="grid gap-5">
                 {/* الاسم */}
-                <TextField
-                  {...register("name")}
-                  label="الاسم الكريم"
-                  placeholder="اكتب اسمك بالكامل"
-                  fullWidth
-                  size="medium"
-                  error={showFieldError("name")}
-                  helperText={fieldMessage("name")}
-                  sx={inputStyles}
-                />
+                <div data-aos="fade-up" data-aos-delay="100">
+                  <TextField
+                    {...register("name")}
+                    label="الاسم الكريم"
+                    placeholder="اكتب اسمك بالكامل"
+                    fullWidth
+                    size="medium"
+                    error={showFieldError("name")}
+                    helperText={fieldMessage("name")}
+                    sx={inputStyles}
+                  />
+                </div>
 
                 {/* رقم الجوال */}
-                <TextField
-                  label="رقم الجوال"
-                  placeholder="5xxxxxxxx"
-                  fullWidth
-                  size="medium"
-                  value={phone}
-                  onChange={(event) => {
-                    const value = event.target.value
-                      .replace(/\D/g, "")
-                      .slice(0, 9);
+                <div data-aos="fade-up" data-aos-delay="150">
+                  <TextField
+                    label="رقم الجوال"
+                    placeholder="5xxxxxxxx"
+                    fullWidth
+                    size="medium"
+                    value={phone}
+                    onChange={(event) => {
+                      const value = event.target.value
+                        .replace(/\D/g, "")
+                        .slice(0, 9);
 
-                    setValue("phone", value, {
-                      shouldValidate: false,
-                      shouldDirty: true,
-                    });
-                  }}
-                  error={showFieldError("phone")}
-                  helperText={
-                    fieldMessage("phone") ||
-                    "أدخل رقم الجوال السعودي بدون مفتاح الدولة"
-                  }
-                  sx={inputStyles}
-                  slotProps={{
-                    htmlInput: {
-                      inputMode: "numeric",
-                      maxLength: 9,
-                    },
+                      setValue("phone", value, {
+                        shouldValidate: false,
+                        shouldDirty: true,
+                      });
+                    }}
+                    error={showFieldError("phone")}
+                    helperText={
+                      fieldMessage("phone") ||
+                      "أدخل رقم الجوال السعودي بدون مفتاح الدولة"
+                    }
+                    sx={inputStyles}
+                    slotProps={{
+                      htmlInput: {
+                        inputMode: "numeric",
+                        maxLength: 9,
+                      },
 
-                    input: {
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <span className="font-bold text-[#4C107A]" dir="ltr">
-                            +966
-                          </span>
-                        </InputAdornment>
-                      ),
-                    },
-                  }}
-                />
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <span className="font-bold text-[#4C107A]" dir="ltr">
+                              +966
+                            </span>
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                  />
+                </div>
 
                 {/* نوع النشاط */}
-                <TextField
-                  {...register("business_type")}
-                  label="نوع النشاط التجاري"
-                  placeholder="مثال: شركة مقاولات، متجر، عيادة..."
-                  fullWidth
-                  size="medium"
-                  error={showFieldError("business_type")}
-                  helperText={fieldMessage("business_type")}
-                  sx={inputStyles}
-                />
+                <div data-aos="fade-up" data-aos-delay="200">
+                  <TextField
+                    {...register("business_type")}
+                    label="نوع النشاط التجاري"
+                    placeholder="مثال: شركة مقاولات، متجر، عيادة..."
+                    fullWidth
+                    size="medium"
+                    error={showFieldError("business_type")}
+                    helperText={fieldMessage("business_type")}
+                    sx={inputStyles}
+                  />
+                </div>
 
                 {/* الباقة */}
-                <Controller
-                  name="package"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      select
-                      label="الباقة المختارة"
-                      fullWidth
-                      size="medium"
-                      error={showFieldError("package")}
-                      helperText={fieldMessage("package")}
-                      sx={inputStyles}
-                    >
-                      {packages.map((item) => (
-                        <MenuItem key={item} value={item}>
-                          {item}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  )}
-                />
+                <div data-aos="fade-up" data-aos-delay="250">
+                  <Controller
+                    name="package"
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        select
+                        label="الباقة المختارة"
+                        fullWidth
+                        size="medium"
+                        error={showFieldError("package")}
+                        helperText={fieldMessage("package")}
+                        sx={inputStyles}
+                      >
+                        {packages.map((item) => (
+                          <MenuItem key={item} value={item}>
+                            {item}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    )}
+                  />
+                </div>
 
                 {/* موعد التنفيذ */}
-                <Controller
-                  name="preferred_date"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      select
-                      label="موعد التنفيذ المفضل"
-                      fullWidth
-                      size="medium"
-                      error={showFieldError("preferred_date")}
-                      helperText={fieldMessage("preferred_date")}
-                      sx={inputStyles}
-                    >
-                      {schedules.map((item) => (
-                        <MenuItem key={item} value={item}>
-                          {item}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  )}
-                />
+                <div data-aos="fade-up" data-aos-delay="300">
+                  <Controller
+                    name="preferred_date"
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        select
+                        label="موعد التنفيذ المفضل"
+                        fullWidth
+                        size="medium"
+                        error={showFieldError("preferred_date")}
+                        helperText={fieldMessage("preferred_date")}
+                        sx={inputStyles}
+                      >
+                        {schedules.map((item) => (
+                          <MenuItem key={item} value={item}>
+                            {item}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    )}
+                  />
+                </div>
 
                 {/* وسيلة التواصل */}
-                <Controller
-                  name="contact_method"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      select
-                      label="وسيلة التواصل المفضلة"
-                      fullWidth
-                      size="medium"
-                      error={showFieldError("contact_method")}
-                      helperText={fieldMessage("contact_method")}
-                      sx={inputStyles}
-                    >
-                      {contactMethods.map((item) => (
-                        <MenuItem key={item} value={item}>
-                          {item}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  )}
-                />
+                <div data-aos="fade-up" data-aos-delay="350">
+                  <Controller
+                    name="contact_method"
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        select
+                        label="وسيلة التواصل المفضلة"
+                        fullWidth
+                        size="medium"
+                        error={showFieldError("contact_method")}
+                        helperText={fieldMessage("contact_method")}
+                        sx={inputStyles}
+                      >
+                        {contactMethods.map((item) => (
+                          <MenuItem key={item} value={item}>
+                            {item}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    )}
+                  />
+                </div>
 
                 {/* الموافقة */}
-                <Controller
-                  name="consent"
-                  control={control}
-                  render={({ field }) => (
-                    <Box>
-                      <FormControlLabel
-                        control={
-                          <Checkbox
-                            checked={field.value}
-                            onChange={(event) =>
-                              field.onChange(event.target.checked)
-                            }
-                            sx={{
-                              color: "#4C107A",
-
-                              "&.Mui-checked": {
+                <div data-aos="fade-up" data-aos-delay="400">
+                  <Controller
+                    name="consent"
+                    control={control}
+                    render={({ field }) => (
+                      <Box>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={field.value}
+                              onChange={(event) =>
+                                field.onChange(event.target.checked)
+                              }
+                              sx={{
                                 color: "#4C107A",
-                              },
-                            }}
-                          />
-                        }
-                        label={
-                          <Typography className="!text-sm !leading-7 !text-gray-600">
-                            أوافق على تواصل فريق رواد الرقمية معي لمراجعة
-                            متطلباتي وتقديم الاستشارة المناسبة.
-                          </Typography>
-                        }
-                      />
 
-                      {showFieldError("consent") && (
-                        <FormHelperText error>
-                          {fieldMessage("consent")}
-                        </FormHelperText>
-                      )}
-                    </Box>
-                  )}
-                />
+                                "&.Mui-checked": {
+                                  color: "#4C107A",
+                                },
+                              }}
+                            />
+                          }
+                          label={
+                            <Typography className="!text-sm !leading-7 !text-gray-600">
+                              أوافق على تواصل فريق رواد الرقمية معي لمراجعة
+                              متطلباتي وتقديم الاستشارة المناسبة.
+                            </Typography>
+                          }
+                        />
+
+                        {showFieldError("consent") && (
+                          <FormHelperText error>
+                            {fieldMessage("consent")}
+                          </FormHelperText>
+                        )}
+                      </Box>
+                    )}
+                  />
+                </div>
 
                 {/* رسائل النجاح والخطأ */}
                 {feedback && (
-                  <Alert severity={feedback.type}>{feedback.message}</Alert>
+                  <div data-aos="zoom-in">
+                    <Alert severity={feedback.type}>{feedback.message}</Alert>
+                  </div>
                 )}
 
                 {/* زر الإرسال */}
-                <Button
-                  type="submit"
-                  variant="contained"
-                  fullWidth
-                  disabled={isSubmitting}
-                  endIcon={
-                    isSubmitting ? (
-                      <CircularProgress size={18} color="inherit" />
-                    ) : (
-                      <FaArrowLeft />
-                    )
-                  }
-                  sx={{
-                    minHeight: 56,
-                    borderRadius: "14px",
-                    backgroundColor: "#4C107A",
-                    fontSize: "16px",
-                    fontWeight: 800,
-                    boxShadow: "none",
-
-                    "& .MuiButton-endIcon": {
-                      margin: 0,
-                      marginInlineStart: "14px",
-                    },
-
-                    "&:hover": {
-                      backgroundColor: "#351052",
+                <div data-aos="zoom-in" data-aos-delay="450">
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    fullWidth
+                    disabled={isSubmitting}
+                    endIcon={
+                      isSubmitting ? (
+                        <CircularProgress size={18} color="inherit" />
+                      ) : (
+                        <FaArrowLeft />
+                      )
+                    }
+                    sx={{
+                      minHeight: 56,
+                      borderRadius: "14px",
+                      backgroundColor: "#4C107A",
+                      fontSize: "16px",
+                      fontWeight: 800,
                       boxShadow: "none",
-                    },
-                  }}
-                >
-                  {isSubmitting ? "جاري إرسال الطلب..." : "إرسال طلب الموقع"}
-                </Button>
 
-                <p className="text-center text-xs leading-7 text-gray-500">
+                      "& .MuiButton-endIcon": {
+                        margin: 0,
+                        marginInlineStart: "14px",
+                      },
+
+                      "&:hover": {
+                        backgroundColor: "#351052",
+                        boxShadow: "none",
+                      },
+                    }}
+                  >
+                    {isSubmitting ? "جاري إرسال الطلب..." : "إرسال طلب الموقع"}
+                  </Button>
+                </div>
+
+                <p
+                  data-aos="fade-up"
+                  data-aos-delay="500"
+                  className="text-center text-xs leading-7 text-gray-500"
+                >
                   بإرسال النموذج، فأنت توافق على تواصل فريق رواد الرقمية معك
                   بخصوص طلبك.
                 </p>

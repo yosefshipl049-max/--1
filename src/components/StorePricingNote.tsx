@@ -1,4 +1,3 @@
-
 import {
   FaGraduationCap,
   FaCheckCircle,
@@ -38,17 +37,31 @@ export default function StorePricingNote() {
           return (
             <div
               key={index}
+              data-aos="fade-up"
+              data-aos-delay={index * 150}
               className="rounded-2xl border border-gray-100 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5EEFA] text-lg text-[#4C107A]">
+              <div
+                data-aos="zoom-in"
+                data-aos-delay="150"
+                className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5EEFA] text-lg text-[#4C107A]"
+              >
                 <Icon />
               </div>
 
-              <h3 className="mb-2 font-extrabold text-[#21132B]">
+              <h3
+                data-aos="fade-up"
+                data-aos-delay="200"
+                className="mb-2 font-extrabold text-[#21132B]"
+              >
                 {note.title}
               </h3>
 
-              <p className="text-sm leading-7 text-gray-500">
+              <p
+                data-aos="fade-up"
+                data-aos-delay="250"
+                className="text-sm leading-7 text-gray-500"
+              >
                 {note.description}
               </p>
             </div>
@@ -56,7 +69,11 @@ export default function StorePricingNote() {
         })}
       </div>
 
-      <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-[#21132B] px-5 py-6 text-center sm:flex-row sm:justify-center sm:text-right">
+      <div
+        data-aos="zoom-in"
+        data-aos-delay="200"
+        className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-[#21132B] px-5 py-6 text-center sm:flex-row sm:justify-center sm:text-right"
+      >
         <FaShieldAlt className="shrink-0 text-2xl text-[#82B440]" />
 
         <p className="text-sm font-semibold leading-7 text-white">

@@ -283,19 +283,25 @@ export default function Portfolio() {
       className="bg-white py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <PortfolioHeader
-          activeCategory={activeCategory}
-          onCategoryChange={handleCategoryChange}
-        />
+        <div data-aos="fade-up" data-aos-delay="100">
+          <PortfolioHeader
+            activeCategory={activeCategory}
+            onCategoryChange={handleCategoryChange}
+          />
+        </div>
 
-        <PortfolioGrid
-          projects={filteredProjects.slice(0, visibleCount)}
-          visibleCount={visibleCount}
-          onShowMore={handleShowMore}
-          hasMore={filteredProjects.length > visibleCount}
-        />
+        <div data-aos="fade-up" data-aos-delay="200">
+          <PortfolioGrid
+            projects={filteredProjects.slice(0, visibleCount)}
+            visibleCount={visibleCount}
+            onShowMore={handleShowMore}
+            hasMore={filteredProjects.length > visibleCount}
+          />
+        </div>
 
-        <PortfolioCTA />
+        <div data-aos="zoom-in" data-aos-delay="300">
+          <PortfolioCTA />
+        </div>
       </div>
     </section>
   );

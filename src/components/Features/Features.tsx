@@ -11,11 +11,17 @@ export default function Features() {
       className="relative overflow-hidden bg-[#FAF8FC] px-[clamp(12px,calc(8.585vw_-_20.2px),100px)] py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
-        <FeaturesHeader />
+        <div data-aos="fade-up" data-aos-delay="100">
+          <FeaturesHeader />
+        </div>
 
-        <FeaturesGrid />
+        <div data-aos="fade-up" data-aos-delay="200">
+          <FeaturesGrid />
+        </div>
 
-        <FeaturesFooter />
+        <div data-aos="zoom-in" data-aos-delay="300">
+          <FeaturesFooter />
+        </div>
       </div>
     </section>
   );

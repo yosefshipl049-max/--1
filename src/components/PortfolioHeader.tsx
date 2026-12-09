@@ -1,5 +1,5 @@
 
-import {FaBriefcase } from "react-icons/fa";
+import { FaBriefcase } from "react-icons/fa";
 
 type PortfolioHeaderProps = {
   activeCategory: string;
@@ -22,19 +22,31 @@ export default function PortfolioHeader({
     <div className="mb-14">
       {/* Heading */}
       <div className="mx-auto mb-10 max-w-3xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[#F5EEFA] px-5 py-2.5 text-sm font-bold text-[#4C107A]">
+        <span
+          data-aos="fade-up"
+          data-aos-delay="100"
+          className="inline-flex items-center gap-2 rounded-full bg-[#F5EEFA] px-5 py-2.5 text-sm font-bold text-[#4C107A]"
+        >
           <FaBriefcase />
           أعمال حقيقية منفذة لعملائنا في السعودية
         </span>
 
-        <h2 className="mt-6 text-3xl font-black leading-relaxed text-[#21132B] sm:text-4xl lg:text-5xl">
+        <h2
+          data-aos="fade-up"
+          data-aos-delay="200"
+          className="mt-6 text-3xl font-black leading-relaxed text-[#21132B] sm:text-4xl lg:text-5xl"
+        >
           نماذج حية من
           <span className="block text-[#4C107A]">
             أعمالنا المنفذة
           </span>
         </h2>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-9 text-gray-500 md:text-lg">
+        <p
+          data-aos="fade-up"
+          data-aos-delay="300"
+          className="mx-auto mt-5 max-w-2xl text-base leading-9 text-gray-500 md:text-lg"
+        >
           شاهد صور ومواقع حقيقية صممناها وبرمجناها لعملائنا،
           متوافقة 100% مع الهواتف ومحركات البحث.
         </p>
@@ -42,12 +54,14 @@ export default function PortfolioHeader({
 
       {/* Categories */}
       <div className="flex flex-wrap items-center justify-center gap-3">
-        {categories.map((category) => {
+        {categories.map((category, index) => {
           const isActive = activeCategory === category.label;
 
           return (
             <button
               key={category.label}
+              data-aos="zoom-in"
+              data-aos-delay={100 + index * 100}
               type="button"
               onClick={() => onCategoryChange(category.label)}
               aria-pressed={isActive}
